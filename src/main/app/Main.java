@@ -32,17 +32,17 @@ public class Main {
     static ArrayList<Process> testCase3_Mixed() {
         ArrayList<Process> list = new ArrayList<>();
         list.add(new Process("Batch1", 0, 10, 3));
-        list.add(new Process("Web1",   1, 2,  1));
-        list.add(new Process("Batch2", 2, 8,  2));
-        list.add(new Process("Web2",   4, 1,  1));
-        list.add(new Process("Web3",   6, 2,  1));
+        list.add(new Process("Web1", 1, 2, 1));
+        list.add(new Process("Batch2", 2, 8, 2));
+        list.add(new Process("Web2", 4, 1, 1));
+        list.add(new Process("Web3", 6, 2, 1));
         return list;
     }
 
     // Test Case 4: Starvation & Aging (اختبار Tier 3)
     static ArrayList<Process> testCase4_Aging() {
         ArrayList<Process> list = new ArrayList<>();
-        list.add(new Process("LowP",  0, 8, 6));
+        list.add(new Process("LowP", 0, 8, 6));
         list.add(new Process("High1", 1, 7, 1));
         list.add(new Process("High2", 2, 6, 2));
         list.add(new Process("High3", 3, 5, 1));
@@ -71,7 +71,8 @@ public class Main {
     }
 
     static void printGantt(ArrayList<String> timeline) {
-        if (timeline.isEmpty()) return;
+        if (timeline.isEmpty())
+            return;
 
         StringBuilder sb = new StringBuilder();
         int start = 0;
@@ -120,8 +121,8 @@ public class Main {
 
     // جدول جاهز لقيم Q و CS مختلفة عشان ترسم منه Graphs التقرير
     static void runParameterStudy(String title, ArrayList<Process> baseProcesses) {
-        int[] quantums = {2, 3, 4, 6};
-        int[] csValues = {0, 1, 2};
+        int[] quantums = { 2, 3, 4, 6 };
+        int[] csValues = { 0, 1, 2 };
 
         System.out.println("==================================================================");
         System.out.println("REPORT PARAMETER STUDY: " + title);

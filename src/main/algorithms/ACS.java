@@ -25,14 +25,18 @@ public class ACS {
         }
     }
 
-    private void addArrivals(ArrayList<Process> processes, ArrayList<Process> entered,
-                             Queue<Process> tier1, int currentTime) {
+    // أهي الميثود هنا — بترجع true لو فيه عملية جديدة وصلت في الثانية دي
+    private boolean addArrivals(ArrayList<Process> processes, ArrayList<Process> entered,
+                                Queue<Process> tier1, int currentTime) {
+        boolean arrived = false;
         for (Process p : processes) {
             if (p.getArrivalTime() <= currentTime && !entered.contains(p)) {
                 entered.add(p);
                 tier1.add(p);
+                arrived = true;
             }
         }
+        return arrived;
     }
 
     private String formatTier1(Queue<Process> tier1) {
@@ -42,17 +46,22 @@ public class ACS {
         int i = 0;
         for (Process p : tier1) {
             sb.append(p.getId())
-              .append(" (rem: ").append(p.getRemainingTime())
-              .append(", P: ").append(p.getPriority()).append(")");
+                    .append(" (remaining: ").append(p.getRemainingTime())
+                    .append(", Priority: ").append(p.getPriority()).append(")");
             if (++i < tier1.size()) sb.append(", ");
         }
         sb.append("]");
         return sb.toString();
     }
 
-    private void logStep(int time, String activity, Queue<Process> tier1, PriorityTier tier2) {
-        demotionMatrix.add(String.format("T=%-2d | %-18s | %s | %s",
-                time, activity, formatTier1(tier1), tier2.formatState(time)));
+    private void logStep(int time, String activity, Queue<Process> tier1,
+                         PriorityTier tier2, boolean showQueues) {
+        if (showQueues) {
+            demotionMatrix.add(String.format("T=%-2d | %-18s | %s | %s",
+                    time, activity, formatTier1(tier1), tier2.formatState()));
+        } else {
+            demotionMatrix.add(String.format("T=%-2d | %-18s |", time, activity));
+        }
     }
 
     public void executeACS(ArrayList<Process> processes, int quantum, int CS) {
@@ -72,7 +81,7 @@ public class ACS {
             addArrivals(processes, enteredProcess, tier1, currentTime);
 
             if (tier1.isEmpty() && tier2.isEmpty()) {
-                logStep(currentTime, "Idle", tier1, tier2);
+                logStep(currentTime, "Idle", tier1, tier2, true);
                 timeline.add("Idle");
                 currentTime++;
                 lastProcess = null;
@@ -80,21 +89,27 @@ public class ACS {
             }
 
             if (!tier1.isEmpty()) {
-                Process p = tier1.poll();
+                Process p = tier1.peek();
+                boolean didCS = false;
 
-                if (lastProcess != null && lastProcess != p) {
+                if (lastProcess != null && lastProcess != p && CS > 0) {
+                    didCS = true;
                     for (int i = 0; i < CS; i++) {
                         addArrivals(processes, enteredProcess, tier1, currentTime);
-                        logStep(currentTime, "CS -> " + p.getId(), tier1, tier2);
+                        logStep(currentTime, "CS -> " + p.getId(), tier1, tier2, true);
                         timeline.add("CS");
                         currentTime++;
                     }
+                    tier1.poll();
                 }
 
                 int runtime = Math.min(quantum, p.getRemainingTime());
                 for (int i = 0; i < runtime; i++) {
-                    addArrivals(processes, enteredProcess, tier1, currentTime);
-                    logStep(currentTime, p.getId() + " (Tier 1)", tier1, tier2);
+                    boolean arrived = addArrivals(processes, enteredProcess, tier1, currentTime);
+                    logStep(currentTime, p.getId() + " (Tier 1)", tier1, tier2, (i == 0 || arrived));
+                    if (i == 0 && !didCS) {
+                        tier1.poll();
+                    }
                     timeline.add(p.getId());
                     currentTime = rr.runSlice(p, currentTime, 1);
                 }
@@ -110,15 +125,18 @@ public class ACS {
                 }
 
             } else if (!tier2.isEmpty()) {
-                Process p = tier2.SelectNextProcess(currentTime);
+                Process p = tier2.peekNextProcess(currentTime);
+                boolean didCS = false;
 
-                if (lastProcess != null && lastProcess != p) {
+                if (lastProcess != null && lastProcess != p && CS > 0) {
+                    didCS = true;
                     for (int i = 0; i < CS; i++) {
                         addArrivals(processes, enteredProcess, tier1, currentTime);
-                        logStep(currentTime, "CS -> " + p.getId(), tier1, tier2);
+                        logStep(currentTime, "CS -> " + p.getId(), tier1, tier2, true);
                         timeline.add("CS");
                         currentTime++;
                     }
+                    tier2.removeProcess(p);
                 }
 
                 if (p.getFirstStartTime() == -1) {
@@ -127,8 +145,11 @@ public class ACS {
 
                 int runtime = p.getRemainingTime();
                 for (int i = 0; i < runtime; i++) {
-                    addArrivals(processes, enteredProcess, tier1, currentTime);
-                    logStep(currentTime, p.getId() + " (Tier 2)", tier1, tier2);
+                    boolean arrived = addArrivals(processes, enteredProcess, tier1, currentTime);
+                    logStep(currentTime, p.getId() + " (Tier 2)", tier1, tier2, (i == 0 || arrived));
+                    if (i == 0 && !didCS) {
+                        tier2.removeProcess(p);
+                    }
                     timeline.add(p.getId());
                     p.setRemainingTime(p.getRemainingTime() - 1);
                     currentTime++;
@@ -140,6 +161,6 @@ public class ACS {
             }
         }
 
-        logStep(currentTime, "Done", tier1, tier2);
+        logStep(currentTime, "Done", tier1, tier2, true);
     }
 }
