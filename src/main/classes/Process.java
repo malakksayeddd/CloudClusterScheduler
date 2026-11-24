@@ -7,6 +7,7 @@ public class Process {
     private int Priority;
     private int CompletionTime;
     private int FirstStartTime;
+    private int Tier2EnterTime;
 
     public Process(String id, int ArrivalTime, int BurstTime, int Priority) {
         this.id = id;
@@ -65,5 +66,10 @@ public class Process {
     public int getWaitingTime() {
         return getTurnaroundTime() - BurstTime;
     }
-
+public int getTier2EnterTime() {
+    return Tier2EnterTime;
+}
+public void setTier2EnterTime(int time) {
+    this.Tier2EnterTime = time;
+}
 }
