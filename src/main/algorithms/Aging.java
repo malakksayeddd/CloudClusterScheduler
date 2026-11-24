@@ -1,6 +1,7 @@
 package src.main.algorithms;
 
 import src.main.classes.Process;
+import java.lang.Math;
 
 public class Aging {
 
@@ -12,6 +13,6 @@ public class Aging {
 
         int improvement = waitingTime / AGING_INTERVAL;
 
-        return p.getPriority() - improvement;
+        return  Math.max(1, p.getPriority() - improvement);
     }
 }

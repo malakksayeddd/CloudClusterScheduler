@@ -30,6 +30,20 @@ list.add(p);
      list.remove(selectedProcess);
     return selectedProcess;
     }
+public String formatState(int currentTime) {
+    if (list.isEmpty()) return "Tier 2: [Empty]";
 
+    StringBuilder sb = new StringBuilder("Tier 2: [");
+    for (int i = 0; i < list.size(); i++) {
+        Process p = list.get(i);
+        sb.append(p.getId())
+          .append(" (rem: ").append(p.getRemainingTime())
+          .append(", P: ").append(aging.getEffectivePriority(p, currentTime))
+          .append(")");
+        if (i < list.size() - 1) sb.append(", ");
+    }
+    sb.append("]");
+    return sb.toString();
+}
     
 }
