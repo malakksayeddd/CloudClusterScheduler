@@ -1,3 +1,4 @@
+package src.main.classes;
 public class Process {
     private String id;
     private int ArrivalTime;

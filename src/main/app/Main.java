@@ -1,8 +1,8 @@
 package src.main.app;
 import java.util.ArrayList;
 
-import Process;
 import src.main.algorithms.PreemptiveSJF;
+import src.main.classes.Process;
 
 public class Main {
 

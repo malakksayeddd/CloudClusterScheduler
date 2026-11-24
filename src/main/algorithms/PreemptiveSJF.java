@@ -1,7 +1,7 @@
 package src.main.algorithms;
 import java.util.ArrayList;
 
-import Process;
+import  src.main.classes.Process;
 
 public class PreemptiveSJF {
 
