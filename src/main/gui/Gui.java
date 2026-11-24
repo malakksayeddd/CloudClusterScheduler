@@ -44,7 +44,9 @@ public class Gui extends JFrame {
         topBar.setBorder(new EmptyBorder(5, 10, 0, 10));
 
         algoBox = new JComboBox<>(new String[]{"ACS (Adaptive Container Scheduler)", "Preemptive SJF"});
-        presetBox = new JComboBox<>(new String[]{"Test Case 1 (PDF)", "Test Case 2 (PDF)", "Mixed Workload"});
+        presetBox = new JComboBox<>(new String[]{"Test Case 1 (PDF)", "Test Case 2 (PDF)",
+                "Test Case 3 (Interactive + Long Batch)", "Test Case 4 (Starvation & Aging)",
+                "Test Case 5 (Idle Gaps)", "Test Case 6 (Simultaneous Arrivals & Ties)"});
 
         quantumField = new JTextField("3", 4);
         csField = new JTextField("0", 4);
@@ -239,13 +241,36 @@ public class Gui extends JFrame {
             inputModel.addRow(new Object[]{"P1", 0, 5, 4});
             inputModel.addRow(new Object[]{"P2", 1, 6, 2});
             inputModel.addRow(new Object[]{"P3", 4, 4, 3});
+        } else if ("Test Case 3 (Interactive + Long Batch)".equals(preset)) {
+            quantumField.setText("4");
+            csField.setText("1");
+            inputModel.addRow(new Object[]{"P1", 0, 12, 5});
+            inputModel.addRow(new Object[]{"P2", 2, 2, 1});
+            inputModel.addRow(new Object[]{"P3", 3, 3, 2});
+            inputModel.addRow(new Object[]{"P4", 5, 1, 1});
+            inputModel.addRow(new Object[]{"P5", 6, 4, 3});
+        } else if ("Test Case 4 (Starvation & Aging)".equals(preset)) {
+            quantumField.setText("2");
+            csField.setText("1");
+            inputModel.addRow(new Object[]{"P1", 0, 10, 8});
+            inputModel.addRow(new Object[]{"P2", 1, 4, 1});
+            inputModel.addRow(new Object[]{"P3", 2, 5, 2});
+            inputModel.addRow(new Object[]{"P4", 3, 3, 1});
+            inputModel.addRow(new Object[]{"P5", 4, 6, 2});
+        } else if ("Test Case 5 (Idle Gaps)".equals(preset)) {
+            quantumField.setText("3");
+            csField.setText("2");
+            inputModel.addRow(new Object[]{"P1", 0, 3, 2});
+            inputModel.addRow(new Object[]{"P2", 10, 2, 1});
+            inputModel.addRow(new Object[]{"P3", 11, 7, 3});
+            inputModel.addRow(new Object[]{"P4", 12, 1, 1});
         } else {
             quantumField.setText("3");
             csField.setText("1");
-            inputModel.addRow(new Object[]{"Batch1", 0, 10, 3});
-            inputModel.addRow(new Object[]{"Web1", 1, 2, 1});
-            inputModel.addRow(new Object[]{"Batch2", 2, 8, 2});
-            inputModel.addRow(new Object[]{"Web2", 4, 1, 1});
+            inputModel.addRow(new Object[]{"P1", 0, 6, 3});
+            inputModel.addRow(new Object[]{"P2", 0, 6, 2});
+            inputModel.addRow(new Object[]{"P3", 0, 6, 1});
+            inputModel.addRow(new Object[]{"P4", 0, 2, 4});
         }
     }
 

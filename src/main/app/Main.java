@@ -29,38 +29,43 @@ public class Main {
     }
 
    
-    static ArrayList<Process> testCase3_Mixed() {
+    static ArrayList<Process> testCase3_Interactive() {
         ArrayList<Process> list = new ArrayList<>();
-        list.add(new Process("Batch1", 0, 10, 3));
-        list.add(new Process("Web1", 1, 2, 1));
-        list.add(new Process("Batch2", 2, 8, 2));
-        list.add(new Process("Web2", 4, 1, 1));
-        list.add(new Process("Web3", 6, 2, 1));
+        list.add(new Process("P1", 0, 12, 5));
+        list.add(new Process("P2", 2, 2, 1));
+        list.add(new Process("P3", 3, 3, 2));
+        list.add(new Process("P4", 5, 1, 1));
+        list.add(new Process("P5", 6, 4, 3));
         return list;
     }
 
-    
-    static ArrayList<Process> testCase4_Aging() {
+    static ArrayList<Process> testCase4_Starvation() {
         ArrayList<Process> list = new ArrayList<>();
-        list.add(new Process("LowP", 0, 8, 6));
-        list.add(new Process("High1", 1, 7, 1));
-        list.add(new Process("High2", 2, 6, 2));
-        list.add(new Process("High3", 3, 5, 1));
+        list.add(new Process("P1", 0, 10, 8));
+        list.add(new Process("P2", 1, 4, 1));
+        list.add(new Process("P3", 2, 5, 2));
+        list.add(new Process("P4", 3, 3, 1));
+        list.add(new Process("P5", 4, 6, 2));
         return list;
     }
 
-  
-    static ArrayList<Process> testCase5_IdleAndTies() {
+    static ArrayList<Process> testCase5_IdleGaps() {
         ArrayList<Process> list = new ArrayList<>();
-        list.add(new Process("P1", 0, 2, 2));
-        list.add(new Process("P2", 5, 6, 3));
-        list.add(new Process("P3", 5, 4, 1));
-        list.add(new Process("P4", 7, 3, 2));
+        list.add(new Process("P1", 0, 3, 2));
+        list.add(new Process("P2", 10, 2, 1));
+        list.add(new Process("P3", 11, 7, 3));
+        list.add(new Process("P4", 12, 1, 1));
         return list;
     }
 
-    
-
+    static ArrayList<Process> testCase6_SimultaneousArrivals() {
+        ArrayList<Process> list = new ArrayList<>();
+        list.add(new Process("P1", 0, 6, 3));
+        list.add(new Process("P2", 0, 6, 2));
+        list.add(new Process("P3", 0, 6, 1));
+        list.add(new Process("P4", 0, 2, 4));
+        return list;
+    }
 
     static ArrayList<Process> cloneList(ArrayList<Process> original) {
         ArrayList<Process> copy = new ArrayList<>();
@@ -153,18 +158,18 @@ public class Main {
    
 
     public static void main(String[] args) {
-       
+
+    
         runComparison("Test Case 1 (PDF)", testCase1(), 3, 0, true);
         runComparison("Test Case 2 (PDF)", testCase2(), 3, 1, true);
 
-     
-        runComparison("Test Case 3 (Mixed Workload)", testCase3_Mixed(), 3, 1, true);
-        runComparison("Test Case 4 (Starvation & Aging)", testCase4_Aging(), 3, 1, true);
-        runComparison("Test Case 5 (Idle Gaps & Ties)", testCase5_IdleAndTies(), 3, 1, true);
+        runComparison("Test Case 3 (Interactive + Long Batch)", testCase3_Interactive(), 4, 1, true);
+        runComparison("Test Case 4 (Starvation & Aging)", testCase4_Starvation(), 2, 1, true);
+        runComparison("Test Case 5 (Idle Gaps)", testCase5_IdleGaps(), 3, 2, true);
+        runComparison("Test Case 6 (Simultaneous Arrivals & Ties)", testCase6_SimultaneousArrivals(), 3, 1, true);
 
-      
         runParameterStudy("Test Case 2 (PDF)", testCase2());
-        runParameterStudy("Test Case 3 (Mixed Workload)", testCase3_Mixed());
-        runParameterStudy("Test Case 4 (Starvation & Aging)", testCase4_Aging());
+        runParameterStudy("Test Case 3 (Interactive + Long Batch)", testCase3_Interactive());
+        runParameterStudy("Test Case 4 (Starvation & Aging)", testCase4_Starvation());
     }
 }
