@@ -10,7 +10,7 @@ public class Main {
 
     // ================== 1. Test Cases ==================
 
-    // PDF Test Case 1 (Q = 3, CS = 0)
+  
     static ArrayList<Process> testCase1() {
         ArrayList<Process> list = new ArrayList<>();
         list.add(new Process("P1", 0, 4, 2));
@@ -19,7 +19,7 @@ public class Main {
         return list;
     }
 
-    // PDF Test Case 2 (Q = 3, CS = 1)
+  
     static ArrayList<Process> testCase2() {
         ArrayList<Process> list = new ArrayList<>();
         list.add(new Process("P1", 0, 5, 4));
@@ -28,7 +28,7 @@ public class Main {
         return list;
     }
 
-    // Test Case 3: Mixed Workload (Batch تقيل + Web قصير)
+   
     static ArrayList<Process> testCase3_Mixed() {
         ArrayList<Process> list = new ArrayList<>();
         list.add(new Process("Batch1", 0, 10, 3));
@@ -39,7 +39,7 @@ public class Main {
         return list;
     }
 
-    // Test Case 4: Starvation & Aging (اختبار Tier 3)
+    
     static ArrayList<Process> testCase4_Aging() {
         ArrayList<Process> list = new ArrayList<>();
         list.add(new Process("LowP", 0, 8, 6));
@@ -49,7 +49,7 @@ public class Main {
         return list;
     }
 
-    // Test Case 5: CPU Idle + وصول عمليتين في نفس اللحظة
+  
     static ArrayList<Process> testCase5_IdleAndTies() {
         ArrayList<Process> list = new ArrayList<>();
         list.add(new Process("P1", 0, 2, 2));
@@ -59,9 +59,9 @@ public class Main {
         return list;
     }
 
-    // ================== 2. Helpers ==================
+    
 
-    // نسخ الـ Processes عشان SJF و ACS كل واحدة تبدأ ببيانات نظيفة
+
     static ArrayList<Process> cloneList(ArrayList<Process> original) {
         ArrayList<Process> copy = new ArrayList<>();
         for (Process p : original) {
@@ -89,14 +89,14 @@ public class Main {
         System.out.println("Gantt: " + sb);
     }
 
-    // ================== 3. Runners ==================
+  
 
     static void runComparison(String title, ArrayList<Process> baseProcesses, int Q, int CS, boolean showMatrix) {
         System.out.println("==================================================================");
         System.out.println(title + "  (Q = " + Q + ", CS = " + CS + ")");
         System.out.println("==================================================================");
 
-        // Preemptive SJF
+     
         ArrayList<Process> sjfProcs = cloneList(baseProcesses);
         PreemptiveSJF sjf = new PreemptiveSJF();
         sjf.executeSJF(sjfProcs, CS);
@@ -105,7 +105,7 @@ public class Main {
         printGantt(sjf.getTimeline());
         AvrCalc.printResultsTable(sjfProcs);
 
-        // Adaptive Container Scheduler (ACS)
+       
         ArrayList<Process> acsProcs = cloneList(baseProcesses);
         ACS acs = new ACS();
         acs.executeACS(acsProcs, Q, CS);
@@ -119,7 +119,7 @@ public class Main {
         System.out.println();
     }
 
-    // جدول جاهز لقيم Q و CS مختلفة عشان ترسم منه Graphs التقرير
+    
     static void runParameterStudy(String title, ArrayList<Process> baseProcesses) {
         int[] quantums = { 2, 3, 4, 6 };
         int[] csValues = { 0, 1, 2 };
@@ -150,19 +150,19 @@ public class Main {
         System.out.println();
     }
 
-    // ================== 4. Main ==================
+   
 
     public static void main(String[] args) {
-        // Test Cases بتاعة الـ Assignment للمطابقة
+       
         runComparison("Test Case 1 (PDF)", testCase1(), 3, 0, true);
         runComparison("Test Case 2 (PDF)", testCase2(), 3, 1, true);
 
-        // Test Cases إضافية
+     
         runComparison("Test Case 3 (Mixed Workload)", testCase3_Mixed(), 3, 1, true);
         runComparison("Test Case 4 (Starvation & Aging)", testCase4_Aging(), 3, 1, true);
         runComparison("Test Case 5 (Idle Gaps & Ties)", testCase5_IdleAndTies(), 3, 1, true);
 
-        // جداول التقرير لتغيير Q و CS
+      
         runParameterStudy("Test Case 2 (PDF)", testCase2());
         runParameterStudy("Test Case 3 (Mixed Workload)", testCase3_Mixed());
         runParameterStudy("Test Case 4 (Starvation & Aging)", testCase4_Aging());
