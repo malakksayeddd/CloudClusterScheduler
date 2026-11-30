@@ -25,7 +25,7 @@ public class ACS {
         }
     }
 
-    // أهي الميثود هنا — بترجع true لو فيه عملية جديدة وصلت في الثانية دي
+    
     private boolean addArrivals(ArrayList<Process> processes, ArrayList<Process> entered,
                                 Queue<Process> tier1, int currentTime) {
         boolean arrived = false;
